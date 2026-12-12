@@ -1,0 +1,21 @@
+Soal 3: Studi Kasus II, “Aplikasi Daftar Keinginan (To Do List)
+
+Petunjuk Pengerjaan Soal 2: Studi Kasus 2:
+Anda ditugaskan untuk membuat sebuah "Aplikasi Pengatur Jadwal (To Do List)" yang fungsional. Aplikasi ini harus memungkinkan pengguna untuk melakukan operasi dasar CRUD (Create, Read, Update, Delete) pada daftar Task. Dengan detail fitur sebagai berikut:
+Create: Menambahkan Task baru ke dalam daftar.
+Read: Menampilkan semua Task yang ada di dalam daftar.
+Update: Mengubah informasi Task (misalnya, mengedit nama atau menandai sebagai "sudah Dikerjakan").
+Delete: Menghapus Task dari daftar.
+Anda wajib menggunakan teknologi dari ekosistem JavaScript untuk Frontend. Untuk backend, kami memberikan kebebasan lebih. Kami menyediakan dua pilihan pendekatan untuk mengelola data pada aplikasi ini:
+Pendekatan A (Client-Side): Anda dapat membangun aplikasi yang berjalan sepenuhnya di browser. Untuk penyimpanan data, Anda bisa memanfaatkan localStorage agar data tidak hilang saat halaman di-refresh.
+Pendekatan B (Full-Stack - Nilai Tambah Signifikan): Untuk menunjukkan kemampuan yang lebih mendalam, Anda dapat membuat backend sendiri untuk menangani logika API menggunakan Node.js (misalnya dengan framework Express.js) atau Golang.
+Program solusi dari Case Study diunggah ke platform source control GitHub dengan menyertakan URL repository publik program tersebut. Apabila terdapat file env atau kredensial lainnya yang termasuk ke dalam gitignore, harap masukkan ke dalam folder pengumpulan program Soal 3: Studi Kasus 2. Dalam folder pengumpulan program, terdapat setidaknya file github.txt (berisi URL repository program), deployment.txt (berisi URL deployment, Jika melakukan), README.md (cara menjalankan, jika diperlukan) dan file kredensial lainnya yang termasuk dalam gitignore, file PenggunaanAi.txt (berisi link chat bersama AI dan dibuat public, jika anda menggunakan AI chat), folder ScreenshotPenggunaanAgents (berisi screenshot fullscreen, jika anda menggunakan agents) jika anda menggunakan AI Chat maupun Agents secara bersamaan, maka kumpulkan file PenggunaanAI.txt dan folder ScreenshotPenggunaanAi. Folder dikompres dan dikumpulkan mengikuti format berikut:
+WebDev_ToDoList_[NamaAnda].ZIP
+Contoh: WebDev_ToDoList_M. Atala Daffa Alfaris.ZIP
+
+Poin Penilaian : 
+Fungsionalitas CRUD: Keberhasilan dalam menerapkan keempat fungsi (Create, Read, Update, Delete) secara penuh dan tanpa bug.
+Clean Code & Struktur Proyek: Kode yang rapi, konsisten, dan mudah dibaca, serta memiliki struktur folder yang baik.
+Desain & Pengalaman Pengguna (UI/UX): Tampilan visual yang bersih, fungsional, dan memberikan kemudahan bagi pengguna untuk berinteraksi dengan aplikasi.
+Desain Responsif: Tampilan aplikasi wajib dapat beradaptasi dengan baik pada ukuran layar desktop dan mobile.
+Kualitas Backend (Nilai Tambah): Jika membuat backend, kami akan menilai kualitas kode, desain API, dan penanganan request/response sebagai nilai tambah yang signifikan.
