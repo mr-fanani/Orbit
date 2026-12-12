@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "shared",
+  "version": "1.0.0",
+  "scripts": {},
+  "dependencies": {
+    "zod": "3"
+  },
+  "exports": "./src/index.ts"
+}

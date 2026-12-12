@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Status {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+  NONE
+}
+
+model User {
+  id            String        @id @default(cuid()) @db.VarChar(30)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.DateTime(3)
+  name          String        @db.VarChar(80)
+  email         String        @unique @db.VarChar(254)
+  passwordHash  String        @map("password_hash") @db.VarChar(255)
+  isDemo        Boolean       @default(false) @map("is_demo")
+  demoExpiresAt DateTime?     @map("demo_expires_at")
+  tokenVersion  Int           @default(0) @map("token_version")
+  categories    Category[]
+  tasks         Task[]
+  keys          CreationKey[]
+
+  @@index([isDemo, demoExpiresAt])
+  @@map("users")
+}
+
+model Category {
+  id        String   @id @default(cuid()) @db.VarChar(30)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  userId    String   @map("user_id") @db.VarChar(30)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String   @db.VarChar(40)
+  color     String   @db.Char(7)
+  icon      String   @db.VarChar(40)
+  tasks     Task[]
+
+  @@unique([userId, name])
+  @@map("categories")
+}
+
+model Task {
+  id          String    @id @default(cuid()) @db.VarChar(30)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  userId      String    @map("user_id") @db.VarChar(30)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId  String?   @map("category_id") @db.VarChar(30)
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  title       String    @db.VarChar(150)
+  description String?   @db.Text
+  status      Status    @default(TODO)
+  priority    Priority  @default(NONE)
+  dueDate     DateTime? @map("due_date") @db.Date
+  dueTime     DateTime? @map("due_time") @db.Time(0)
+  isPinned    Boolean   @default(false) @map("is_pinned")
+  completedAt DateTime? @map("completed_at")
+  deletedAt   DateTime? @map("deleted_at")
+  subtasks    Subtask[]
+
+  @@index([userId, deletedAt, status])
+  @@index([userId, deletedAt, dueDate])
+  @@index([userId, categoryId])
+  @@index([userId, priority])
+  @@map("tasks")
+}
+
+model Subtask {
+  id          String   @id @default(cuid()) @db.VarChar(30)
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  taskId      String   @map("task_id") @db.VarChar(30)
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  title       String   @db.VarChar(150)
+  isCompleted Boolean  @default(false) @map("is_completed")
+  position    Int
+
+  @@index([taskId, position])
+  @@map("subtasks")
+}
+
+model CreationKey {
+  id          String   @id @default(cuid()) @db.VarChar(30)
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  userId      String   @map("user_id") @db.VarChar(30)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requestKey  String   @map("request_key") @db.Char(36)
+  operation   String   @db.VarChar(80)
+  payloadHash String   @map("payload_hash") @db.Char(64)
+  resourceId  String   @map("resource_id") @db.VarChar(30)
+
+  @@unique([userId, requestKey])
+  @@map("creation_keys")
+}

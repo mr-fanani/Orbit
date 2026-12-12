@@ -1,0 +1,32 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "server",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/server.ts src/jobs/demoCleanup.ts --format esm"
+  },
+  "dependencies": {
+    "shared": "*",
+    "@prisma/client": "6.19.3",
+    "express": "5",
+    "bcryptjs": "latest",
+    "jsonwebtoken": "latest",
+    "cookie-parser": "latest",
+    "helmet": "latest",
+    "cors": "latest",
+    "express-rate-limit": "latest",
+    "dotenv": "latest",
+    "pino": "latest"
+  },
+  "devDependencies": {
+    "@types/express": "5",
+    "@types/jsonwebtoken": "latest",
+    "@types/cookie-parser": "latest",
+    "@types/cors": "latest",
+    "supertest": "latest",
+    "@types/supertest": "latest",
+    "tsup": "latest"
+  }
+}

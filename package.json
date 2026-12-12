@@ -1,0 +1,39 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "orbit",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": "24.19.0"
+  },
+  "scripts": {
+    "postinstall": "prisma generate --schema server/prisma/schema.prisma",
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "worker": "tsx server/src/jobs/demoCleanup.ts",
+    "db:migrate": "prisma migrate deploy --schema server/prisma/schema.prisma",
+    "db:seed": "tsx server/prisma/seed.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build -w server && npm run build -w client",
+    "test": "vitest run --no-file-parallelism",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "24",
+    "concurrently": "latest",
+    "eslint": "9",
+    "lighthouse": "latest",
+    "prettier": "latest",
+    "prisma": "6.19.3",
+    "tsx": "latest",
+    "typescript": "5.9.3",
+    "typescript-eslint": "latest",
+    "vite": "^7.3.8",
+    "vitest": "4"
+  }
+}

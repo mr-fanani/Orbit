@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test'
+import { demo, add, tasks } from './helpers'
+test('AC24–25 isolated demos', async ({ page, browser }) => {
+  page.on('pageerror', (e) => console.error(e.message))
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await demo(page)
+  await page.evaluate(() => document.fonts.ready.then(() => true))
+  await page.screenshot({ path: 'docs/screenshots/overview.png' })
+  if (process.env.CAPTURE_PREVIEW)
+    await page.screenshot({ path: 'client/public/overview.jpg', quality: 90 })
+  await tasks(page)
+  await add(page, 'Only in demo A')
+  await page.reload()
+  await expect(page.getByText('Only in demo A')).toBeVisible()
+  const b = await browser.newPage()
+  await demo(b)
+  await tasks(b)
+  await expect(b.getByText('Only in demo A')).toHaveCount(0)
+  await b.goto('/app/settings')
+  await expect(b.getByRole('button', { name: 'Change Password' })).toBeDisabled()
+  await b.close()
+})

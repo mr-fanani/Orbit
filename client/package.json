@@ -1,0 +1,41 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "client",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "shared": "*",
+    "vite": "7",
+    "@vitejs/plugin-react": "5",
+    "react": "19",
+    "react-dom": "19",
+    "@tanstack/react-query": "latest",
+    "react-router-dom": "7",
+    "react-hook-form": "latest",
+    "@hookform/resolvers": "latest",
+    "date-fns": "latest",
+    "@dnd-kit/core": "latest",
+    "motion": "latest",
+    "@radix-ui/react-dialog": "latest",
+    "@radix-ui/react-tabs": "latest",
+    "lucide-react": "latest",
+    "sonner": "latest",
+    "@fontsource-variable/geist": "latest",
+    "@fontsource-variable/geist-mono": "latest",
+    "clsx": "latest",
+    "tailwind-merge": "latest",
+    "tailwindcss": "4",
+    "@tailwindcss/vite": "4"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@testing-library/react": "latest",
+    "@testing-library/user-event": "latest",
+    "jsdom": "latest"
+  }
+}
