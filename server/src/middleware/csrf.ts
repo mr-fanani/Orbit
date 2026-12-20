@@ -4,7 +4,7 @@ import { fail } from '../utils/errors'
 export const csrf: RequestHandler = (req, _res, next) => {
   if (
     !['GET', 'HEAD'].includes(req.method) &&
-    (req.get('Origin') !== env.APP_ORIGIN || req.get('X-Orbit-Request') !== '1')
+    (!env.APP_ORIGIN.includes(req.get('Origin') ?? '') || req.get('X-Orbit-Request') !== '1')
   )
     fail(403, 'Request origin or header rejected.')
   if (

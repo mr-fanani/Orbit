@@ -89,6 +89,8 @@ Salin isi `client/dist` termasuk `.htaccess` ke DocumentRoot domain frontend. Ak
 
 Di backend, gunakan `APP_ORIGIN=https://app.example.com` sesuai origin frontend tanpa garis miring akhir. Cookie sesi memakai `SameSite=Lax`. Gunakan HTTPS pada kedua subdomain dalam domain induk yang sama. Jika domain frontend dan backend berbeda situs, gunakan proxy satu origin di atas.
 
+Jika login mengembalikan 403 dengan pesan `Request origin or header rejected.`, periksa `APP_ORIGIN` di lingkungan proses Express dan restart backend setelah mengubahnya. Gunakan alamat yang terlihat di browser tanpa path seperti `/login`. `0.0.0.0` bukan wildcard untuk origin. Jika satu backend pengembangan melayani beberapa frontend tepercaya, pisahkan alamat dengan koma, misalnya `APP_ORIGIN=http://localhost:5173,http://192.168.1.20:5173`. Di produksi, cukup izinkan origin frontend produksi.
+
 ## Struktur
 
 - `shared/src` memuat validasi Zod dan tipe publik.

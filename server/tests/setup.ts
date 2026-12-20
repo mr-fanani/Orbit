@@ -9,7 +9,7 @@ const ids: string[] = []
 export function agent() {
   return request
     .agent(app)
-    .set('Origin', env.APP_ORIGIN)
+    .set('Origin', env.APP_ORIGIN[0])
     .set('X-Orbit-Request', '1')
     .set('X-Timezone', 'Asia/Jakarta')
 }

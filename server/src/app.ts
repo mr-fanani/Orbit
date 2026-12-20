@@ -18,7 +18,7 @@ app.use((_req, res, next) => {
 app.use(
   helmet(),
   cors({
-    origin: [env.APP_ORIGIN],
+    origin: env.APP_ORIGIN,
     credentials: true,
     exposedHeaders: ['Retry-After'],
     allowedHeaders: ['Content-Type', 'X-Timezone', 'X-Orbit-Request', 'Idempotency-Key'],

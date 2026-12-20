@@ -7,7 +7,19 @@ dotenv.config({
 })
 export const env = z
   .object({
-    APP_ORIGIN: z.string().url(),
+    APP_ORIGIN: z
+      .string()
+      .transform((value) => value.split(','))
+      .pipe(
+        z.array(
+          z
+            .string()
+            .trim()
+            .url()
+            .regex(/^https?:\/\/[^/?#@]+\/?$/i)
+            .transform((value) => new URL(value).origin),
+        ),
+      ),
     JWT_SECRET: z.string().min(32),
     DATABASE_URL: z.string().startsWith('mysql://'),
     PORT: z.coerce.number().default(3000),
