@@ -68,7 +68,9 @@ Playwright menjalankan server hasil build di port 3011 dan preview di 5174. Jika
 
 ## Produksi
 
-Hasil build berada di client/dist dan server/dist. Sajikan aset statis dan fallback index.html untuk rute SPA melalui reverse proxy HTTPS satu origin. Teruskan /api ke Express. Atur NODE_ENV ke production, APP_ORIGIN ke origin HTTPS dan gunakan kunci baru. Jalankan migrasi, kemudian `node server/dist/server.js` dan satu proses `node server/dist/jobs/demoCleanup.js`. Jangan jalankan seed produksi. Express tidak memercayai header proxy secara default. Pada jaringan dengan reverse proxy, terapkan juga pembatasan per alamat klien di proxy.
+Hasil build berada di client/dist dan server/dist. Sajikan aset statis dan fallback index.html untuk rute SPA melalui reverse proxy HTTPS satu origin. Teruskan /api ke Express. Atur NODE_ENV ke production, APP_ORIGIN ke origin HTTPS dan gunakan kunci baru. Jalankan migrasi, kemudian `node server/dist/server.js` dan satu proses `node server/dist/jobs/demoCleanup.js`. Jangan jalankan seed produksi.
+
+Express mendengarkan di `127.0.0.1` dan hanya memercayai proxy loopback. Pastikan proxy lokal menambahkan IP pengirim ke `X-Forwarded-For`. Jika Cloudflare berada di depan Apache, konfigurasikan Apache agar memulihkan IP pengunjung hanya dari proxy Cloudflare tepercaya. Jika tidak, beberapa pengunjung bisa berbagi kuota login berdasarkan IP Cloudflare.
 
 ### Client di Apache 2.4
 
