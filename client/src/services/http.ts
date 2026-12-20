@@ -1,5 +1,8 @@
 import { failure, type Ok, type Meta } from 'shared'
 import { reset } from '../lib/queryClient'
+
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '') || '/api/v1'
+
 export function zone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone
 }
@@ -35,7 +38,7 @@ export async function http<T>(
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   if (key) headers['Idempotency-Key'] = key
   const timeout = AbortSignal.timeout(20000)
-  const response = await fetch('/api/v1' + path, {
+  const response = await fetch(apiBaseUrl + path, {
     method,
     headers,
     body: JSON.stringify(body),

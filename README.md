@@ -70,6 +70,25 @@ Playwright menjalankan server hasil build di port 3011 dan preview di 5174. Jika
 
 Hasil build berada di client/dist dan server/dist. Sajikan aset statis dan fallback index.html untuk rute SPA melalui reverse proxy HTTPS satu origin. Teruskan /api ke Express. Atur NODE_ENV ke production, APP_ORIGIN ke origin HTTPS dan gunakan kunci baru. Jalankan migrasi, kemudian `node server/dist/server.js` dan satu proses `node server/dist/jobs/demoCleanup.js`. Jangan jalankan seed produksi. Express tidak memercayai header proxy secara default. Pada jaringan dengan reverse proxy, terapkan juga pembatasan per alamat klien di proxy.
 
+### Client di Apache 2.4
+
+Untuk memakai backend di subdomain terpisah, salin `client/.env.production.example` ke `client/.env.production.local` dan sesuaikan URL lengkap hingga `/api/v1`. Contoh untuk frontend di `https://app.example.com` dan backend di `https://api.example.com`:
+
+```dotenv
+VITE_API_BASE_URL=https://api.example.com/api/v1
+```
+
+Jalankan `npm.cmd run build -w client` dari root proyek. Vite menyimpan URL di JavaScript publik. Jangan sertakan rahasia dan lakukan build ulang setiap kali URL berubah. Tanpa pengaturan ini, client memakai `/api/v1` di origin frontend dan Apache perlu meneruskan `/api/` ke Express, misalnya di VirtualHost dengan `mod_proxy` dan `mod_proxy_http`:
+
+```apache
+ProxyPass        /api/ http://127.0.0.1:3000/api/
+ProxyPassReverse /api/ http://127.0.0.1:3000/api/
+```
+
+Salin isi `client/dist` termasuk `.htaccess` ke DocumentRoot domain frontend. Aktifkan `mod_rewrite` dan izinkan `AllowOverride FileInfo` agar refresh pada rute seperti `/app` memuat `index.html`.
+
+Di backend, gunakan `APP_ORIGIN=https://app.example.com` sesuai origin frontend tanpa garis miring akhir. Cookie sesi memakai `SameSite=Lax`. Gunakan HTTPS pada kedua subdomain dalam domain induk yang sama. Jika domain frontend dan backend berbeda situs, gunakan proxy satu origin di atas.
+
 ## Struktur
 
 - `shared/src` memuat validasi Zod dan tipe publik.

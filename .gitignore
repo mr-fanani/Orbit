@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env
 .env.test
+.env*.local
 test-results/
 playwright-report/
 *.log

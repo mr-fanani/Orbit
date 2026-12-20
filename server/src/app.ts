@@ -20,6 +20,7 @@ app.use(
   cors({
     origin: [env.APP_ORIGIN],
     credentials: true,
+    exposedHeaders: ['Retry-After'],
     allowedHeaders: ['Content-Type', 'X-Timezone', 'X-Orbit-Request', 'Idempotency-Key'],
   }),
   express.json({ limit: '128kb' }),
